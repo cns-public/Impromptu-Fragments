@@ -34,7 +34,7 @@
 ・[すっかり忘れてた](https://github.com/cns-public/Impromptu-Fragments/blob/main/iski/00_mana-spinner/04_next_day/014.md)  
 ・[本人（？）の意向により](https://github.com/cns-public/Impromptu-Fragments/blob/main/iski/00_mana-spinner/04_next_day/015.md)  
 ・[フクロウも猛禽](https://github.com/cns-public/Impromptu-Fragments/blob/main/iski/00_mana-spinner/04_next_day/016.md)  
-・[黒魔術 "だけ" "では" ない？](https://github.com/cns-public/Impromptu-Fragments/blob/main/iski/00_mana-spinner/04_next_day/017.md)  
+・[黒魔術 "だけ" "では" ない・・・？](https://github.com/cns-public/Impromptu-Fragments/blob/main/iski/00_mana-spinner/04_next_day/017.md)  
 
 ## 数日ぶりの我が・・・家？
 ・[こいつ居座る気だ](https://github.com/cns-public/Impromptu-Fragments/blob/main/iski/00_mana-spinner/05_back_to_house/018.md)  
