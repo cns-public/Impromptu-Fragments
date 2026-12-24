@@ -1,0 +1,29 @@
+name: Update Iski TOC
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'iski/**'
+      - '!iski/README.md'
+      - '!iski/**/DESCRIPTION.md'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: python .github/scripts/generate_toc.py
+      - run: |
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add iski/
+          git diff --staged --quiet || git commit -m "Auto-update TOC"
+          git push
