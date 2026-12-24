@@ -22,3 +22,15 @@
 まあ所詮個人趣味（性癖、本来の意味の方ね）で  
 書き溜めてたものだから大なり小なり似通うのはしゃーない。  
 キャラ設定って既存のテンプレート集からのピックアップになりがちだし。
+
+<!-- AUTO-GENERATED-LIST -->
+
+## 収録シナリオ一覧
+
+・ [連作] [魔力（マナ）紡ぎ](./00_mana-spinner/DESCRIPTION.md)
+
+・ [単発] [01_pale-blue-glowing-water](./01_pale-blue-glowing-water/short.md)
+
+・ [連作] [02_black-winds](./02_black-winds/DESCRIPTION.md)
+
+・ [単発] [03_mary-the-crimson](./03_mary-the-crimson/short.md)
