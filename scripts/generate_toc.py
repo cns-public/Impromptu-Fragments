@@ -1,36 +1,24 @@
 import json
 import os
-import re
 
 ROOT_DIR = "iski"
 ROOT_README = os.path.join(ROOT_DIR, "README.md")
 LIST_MARKER = "<!-- AUTO-GENERATED-LIST -->"
-
-def get_md_title(filepath):
-    """mdファイルから最初の見出し(# )または最初の非空行を取得"""
-    try:
-        with open(filepath, "r", encoding="utf-8") as f:
-            for line in f:
-                line = line.strip()
-                if line:
-                    return re.sub(r"^#+\s*", "", line)
-    except Exception:
-        pass
-    return os.path.basename(filepath)
 
 def load_meta(scenario_path, folder_name):
     meta_path = os.path.join(scenario_path, "_meta.json")
     if os.path.exists(meta_path):
         with open(meta_path, "r", encoding="utf-8") as f:
             return json.load(f)
-    return {"title": folder_name, "type": "", "description": "", "chapters": {}}
+    return {"title": folder_name}
 
 def process_scenario(scenario_path, folder_name):
     meta = load_meta(scenario_path, folder_name)
     title = meta.get("title", folder_name)
     desc = meta.get("description", "")
     story_type = meta.get("type", "")
-    chapters_map = meta.get("chapters", {})
+    chapters_meta = meta.get("chapters", {})
+    episodes_meta = meta.get("episodes", {})
 
     subdirs = sorted([
         d for d in os.listdir(scenario_path)
@@ -43,9 +31,7 @@ def process_scenario(scenario_path, folder_name):
 
     # 単発（short.md のみ）の場合：DESCRIPTION.mdは作らず直接リンクを返す
     if not subdirs and md_files == ["short.md"]:
-        ep_title = get_md_title(os.path.join(scenario_path, "short.md"))
-        display_title = title if title != folder_name else ep_title
-        return display_title, story_type or "単発", f"./{folder_name}/short.md"
+        return title, story_type or "単発", f"./{folder_name}/short.md"
 
     # 連作（章あり / 章なし）の場合：DESCRIPTION.md を生成
     lines = [f"# {title}", ""]
@@ -58,17 +44,25 @@ def process_scenario(scenario_path, folder_name):
     if subdirs:
         # 章フォルダありパターン
         for d in subdirs:
-            ch_title = chapters_map.get(d, d)
+            ch_info = chapters_meta.get(d, {})
+            # 文字列で書かれていても辞書で書かれていても対応
+            if isinstance(ch_info, str):
+                ch_title = ch_info
+                ch_eps = {}
+            else:
+                ch_title = ch_info.get("title", d)
+                ch_eps = ch_info.get("episodes", {})
+
             lines.extend([f"## {ch_title}", ""])
             ch_path = os.path.join(scenario_path, d)
             ch_files = sorted([f for f in os.listdir(ch_path) if f.endswith(".md")])
             for f in ch_files:
-                ep_title = get_md_title(os.path.join(ch_path, f))
+                ep_title = ch_eps.get(f, os.path.splitext(f)[0])
                 lines.extend([f"・ [{ep_title}](./{d}/{f})", ""])
     else:
         # 直下に連番mdがあるパターン
         for f in md_files:
-            ep_title = get_md_title(os.path.join(scenario_path, f))
+            ep_title = episodes_meta.get(f, os.path.splitext(f)[0])
             lines.extend([f"・ [{ep_title}](./{f})", ""])
 
     desc_path = os.path.join(scenario_path, "DESCRIPTION.md")
@@ -83,7 +77,6 @@ def update_root_readme(scenario_links):
     with open(ROOT_README, "r", encoding="utf-8") as f:
         content = f.read()
 
-    # マーカー以前の手書き紹介文を保持
     base_content = content.split(LIST_MARKER)[0].rstrip()
 
     list_lines = [base_content, "", LIST_MARKER, "", "## 収録シナリオ一覧", ""]
