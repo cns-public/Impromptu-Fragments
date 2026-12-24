@@ -1,6 +1,7 @@
 name: Update Iski TOC
 
 on:
+  workflow_dispatch:  # ◀ この1行を追加すると手動実行ボタンが出ます
   push:
     branches:
       - main
