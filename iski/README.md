@@ -27,7 +27,7 @@
 
 ## 収録シナリオ一覧
 
-・ [連作] [魔力（マナ）紡ぎ](./00_mana-spinner/DESCRIPTION.md)
+・ [完結済み連作] [魔力（マナ）紡ぎ](./00_mana-spinner/DESCRIPTION.md)
 
 ・ [単発] [01_pale-blue-glowing-water](./01_pale-blue-glowing-water/short.md)
 
