@@ -31,6 +31,6 @@
 
 ・ [単発] [01_pale-blue-glowing-water](./01_pale-blue-glowing-water/short.md)
 
-・ [連作] [02_black-winds](./02_black-winds/DESCRIPTION.md)
+・ [連作（更新中）] [黒風](./02_black-winds/DESCRIPTION.md)
 
 ・ [単発] [03_mary-the-crimson](./03_mary-the-crimson/short.md)
