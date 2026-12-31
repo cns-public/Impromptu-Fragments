@@ -1,5 +1,6 @@
 import json
 import os
+import re
 
 ROOT_DIR = "iski"
 ROOT_README = os.path.join(ROOT_DIR, "README.md")
@@ -36,6 +37,7 @@ def process_scenario(scenario_path, folder_name):
     # 連作（章あり / 章なし）の場合：DESCRIPTION.md を生成
     lines = [f"# {title}", ""]
     if desc:
+        re.sub(r'(?<!\n)\n(?!\n)', '\n  ', desc)
         lines.extend([desc, ""])
     if story_type:
         lines.extend([f"## [{story_type}]", ""])
